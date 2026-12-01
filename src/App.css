@@ -1,0 +1,111 @@
+
+main{
+  font-family: Arial, Helvetica, sans-serif;
+  align-items: center;
+}
+
+header{
+  border-bottom: 1px solid black;
+  background-color: white;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 10px;
+  max-width: 100%;
+}
+
+body{
+  background-color: #d3d3d3;
+  margin: 0;
+  
+}
+
+button{
+  border: 1.5px solid black;
+  align-items: center;
+  background-color: white;
+  border-radius: 5%;
+  cursor: pointer;
+}
+
+li{
+  list-style: none;
+}
+
+.title{
+  font-weight: bold;
+}
+
+.note{
+  background-color: yellow;
+  width: 32%;
+  aspect-ratio: 1/1;
+  
+}
+.content{
+  padding-left:5%;
+  padding-top:5%;
+}
+.noteTitle{
+  font-size: 18px;
+  font-weight: bold;
+  padding-left:1%;
+  padding-top:1%;
+  padding-bottom: 0.5%;
+  
+}
+.noteParagraph{
+  font-size: 12px;
+  padding-left:1%;
+  padding-top:1%;
+  display: flex;
+}
+
+.notesContainer{
+  display:grid
+}
+
+.notes{
+  display: inline-flex;
+  justify-content:left;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1%;
+  row-gap: 1.5%;
+  padding-top:2%;
+  margin-left:2%
+}
+
+.noteTitleInput{
+  font-size: 18px;
+  font-weight: bold;
+  width: 94%;
+  
+
+}
+
+.noteParagraphInput{
+  font-size: 12px;
+  width: 94%;
+  aspect-ratio: 1.1/1;
+  
+}
+
+@media screen and (max-width: 900px) {
+.note{
+  min-width: 48%;
+}
+.noteTitle{
+  font-size: 18px;
+}
+.noteParagraph{
+  font-size: 12px;
+}
+.notes{
+  padding-left: 1%;
+  padding-top:3%;
+  row-gap: 1%;
+}
+
+}

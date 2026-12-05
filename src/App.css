@@ -26,6 +26,16 @@ body{
   font-style: normal;
 }
 
+p{
+  font-family: "pangolin", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  color:white;
+  font-size:20px;
+  background-color: #454582;
+  padding:10px;
+}
+
 .header-container{
   display:flex;
   flex-direction: row;
@@ -69,6 +79,7 @@ button{
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  margin-bottom: 50px;
 }
 
 .tagline{
@@ -97,11 +108,26 @@ button{
   color:#454582;
   background-color: white;
   padding:30px;
-  width: 50%;
+  width: 60%;
   aspect-ratio: 5/3;
   border: 10px solid #6b6baf;
   margin-right:10px;
 }
+
+.login-container{
+  display:flex;
+  flex-direction: column;
+  row-gap: 20px;
+  font-size: 20px;
+  color:#454582;
+  background-color: white;
+  padding:30px;
+  max-width: 200px;
+  border: 10px solid #6b6baf;
+  height:fit-content;
+  margin-top:10px;
+}
+
 input{
   max-width:100px;
   margin-top:10px;

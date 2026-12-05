@@ -13,23 +13,33 @@ function App() {
         <main className="App">
             <header>
                 <div className="header-container">
-                    <p className="title">MOODBOARD-IFY</p>
+                    <h1 className="title">MOODBOARD-IFY</h1>
                     <div className="tabs">
                         <button className="login">login</button>
                         <button>saved moodboards</button>
                     </div>
                 </div>
-                <p className="tagline">Input a color and receive a moodboard!</p>
+                <h2 className="tagline">Input a color and receive a moodboard!</h2>
             </header>
             <div className="body">
+                <div>
                 <div className="color-input-container">
                     <label>Color (HEX code): <br/>#<input/></label>
                     <button>Enter</button>
                 </div>
+                <div className="login-container">
+                    <button className="login">login to save moodboard</button>
+                    
+                    
+                </div>
+                <p>Thank you for using moodboardify!</p>
+                </div>
                 <div className="moodboard-container">
 
                 </div>
+                
             </div>
+            
         </main>
         )
     }

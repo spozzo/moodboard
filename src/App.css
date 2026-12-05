@@ -2,94 +2,88 @@
 main{
   font-family: Arial, Helvetica, sans-serif;
   align-items: center;
+  font-family: "pangolin", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  
 }
 
 header{
-  border-bottom: 1px solid black;
-  background-color: white;
+  border: 10px solid #6b6baf;
+  background-color: rgb(249, 244, 244);
   box-sizing: border-box;
-  display: flex;
+  max-width: 100%;
+  padding-left: 30px;
+  padding-right: 30px;
+  
+}
+
+.header-container{
+  display:flex;
   flex-direction: row;
   justify-content: space-between;
-  padding: 10px;
-  max-width: 100%;
+  font-style: normal;
+  font-size: 20px;
+  align-items: center;
+  font-family: "brush-up", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  border-bottom: 3px solid #6b6baf;
 }
 
 body{
-  background-color: #d3d3d3;
+  background-color: #8b9acf;
   margin: 0;
+  font-family: "pangolin", sans-serif;
+  font-weight: 400;
+  font-style: normal;
   
-}
-
-button{
-  border: 1.5px solid black;
-  align-items: center;
-  background-color: white;
-  border-radius: 5%;
-  cursor: pointer;
-}
-
-li{
-  list-style: none;
 }
 
 .title{
-  font-weight: bold;
+  font-size: 50px;
+  color: #454582;
+}
+button{
+  font-size: 30px;
+  font-family: "brush-up", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  background-color: #454582;
+  color: white;
+  max-width: 100px;
 }
 
-.note{
-  background-color: yellow;
-  width: 32%;
-  aspect-ratio: 1/1;
+
+.body{
+  padding-top:30px;
+  padding-left: 10px;
+  padding-right: 30px;
+  font-family: "pangolin", sans-serif;
+  font-weight: 400;
+  font-style: normal;
   
 }
-.content{
-  padding-left:5%;
-  padding-top:5%;
-}
-.noteTitle{
-  font-size: 18px;
-  font-weight: bold;
-  padding-left:1%;
-  padding-top:1%;
-  padding-bottom: 0.5%;
-  
-}
-.noteParagraph{
-  font-size: 12px;
-  padding-left:1%;
-  padding-top:1%;
-  display: flex;
+
+.tagline{
+  font-size: 20px;
+  color: #454582;
 }
 
-.notesContainer{
-  display:grid
+.color-input{
+  display:flex;
+  flex-direction: column;
+  row-gap: 20px;
+  font-size: 20px;
+  color:#454582;
+  background-color: white;
+  padding:30px;
+  max-width: 200px;
+  border: 10px solid #6b6baf;
 }
 
-.notes{
-  display: inline-flex;
-  justify-content:left;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 1%;
-  row-gap: 1.5%;
-  padding-top:2%;
-  margin-left:2%
-}
-
-.noteTitleInput{
-  font-size: 18px;
-  font-weight: bold;
-  width: 94%;
-  
-
-}
-
-.noteParagraphInput{
-  font-size: 12px;
-  width: 94%;
-  aspect-ratio: 1.1/1;
-  
+input{
+  max-width:100px;
 }
 
 @media screen and (max-width: 900px) {

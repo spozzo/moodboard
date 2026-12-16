@@ -77,6 +77,50 @@ label {
   padding-bottom:5px;
   margin-right:10px;
 }
+
+li{
+  list-style-type: none;
+}
+
+
+.palette-color{
+  width:75;
+  height:75;
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  font-size:15px;
+}
+
+.grid-container{
+  display: flex;
+  width:100%;
+
+}
+.grid-image{
+  width:100%;
+  aspect-ratio: 1/1;
+  height:fit-content;
+
+}
+
+.palette{
+  display:flex;
+}
+
+.moodboards{
+  display:flex;
+  flex-direction: column;
+  row-gap: 20px;
+  font-size: 20px;
+  color:#454582;
+  background-color: white;
+  padding:30px;
+  width: 60%;
+  aspect-ratio: 4/3;
+  border: 10px solid #6b6baf;
+}
+
 @media screen and (max-width: 900px) {
 
 }

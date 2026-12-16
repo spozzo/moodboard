@@ -1,3 +1,5 @@
+// This page allows a user to log in if they have already signed up
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
@@ -10,6 +12,7 @@ function Login() {
   const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState(null);
 
+  // Allows a user to log in if their information is in the database
   function loginUser(e) {
     e.preventDefault();
     signInWithEmailAndPassword(auth, email, password)

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+// This component organizes and creates routes for all pages
 
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import NavBar from "./components/NavBar";
@@ -11,7 +11,7 @@ import './App.css'
 
 
 function App() {
-    
+    // Routing to different components for each page
     function PreviewComponent(){
         return (
             <Router>
@@ -21,12 +21,9 @@ function App() {
                     <Route path="/login" element={<Login />} />
                     <Route path="/moodboards" element={<Moodboards />} />
                     <Route path="/signup" element={<Signup />} />
-                    {/* Catch-all 404 route: matches any URL the routes above don't */}
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </Router>
-
-
         )
     }
 

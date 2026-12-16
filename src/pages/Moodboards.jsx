@@ -1,30 +1,28 @@
-// Nothing to change in this file.
+// This page loads saved moodboards if a user is logged in
+
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { auth, db } from "../firebase";
-import { doc, updateDoc, collection, addDoc, query, getDocs, orderBy, serverTimestamp, where } from "firebase/firestore";
-import { onAuthStateChanged, signOut } from "firebase/auth";
-import { useNavigate } from "react-router-dom";
+import { collection, query, getDocs, where } from "firebase/firestore";
+import { onAuthStateChanged } from "firebase/auth";
 import '../Moodboard.css'
 
-function Home() {
+function Moodboard() {
   const [user, setUser] = useState(null);
   const [moodboards, setMoodboards] = useState([])
 
-   useEffect(() => {
+  // Checks if a user is signed in
+  useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
-        // User is logged in
         setUser(user);
       } else {
-        // No user is logged in
         setUser(null);
-        // TODO 2c: send logged-out visitors to the /login page
       }
     });
     return unsubscribe;
   }, []);
 
+  // Retrieves moodboard data from database if a user is signed in
   useEffect(() => {
         async function getItemsFromDb() {
             try {
@@ -40,7 +38,8 @@ function Home() {
             getItemsFromDb();
         }
     }, [user]);
-
+  
+  // Displays a single moodboard
   function MoodboardPreviewComponent(colorName, colorQuery, colorText, palette1, palette2, palette3, images){
         return(
         <main>
@@ -95,7 +94,7 @@ function Home() {
         )
  
     }
-
+// Prompts a user to log in to view saved moodboards if they are not signed in
 if (user === null) {
   return (
     <main>
@@ -103,6 +102,8 @@ if (user === null) {
     </main>
   );
 }
+
+// Displays moodboards by mapping saved moodboard data to previously created moodboard preview
 return(
   <main>
     <div className = "moodboards" >{moodboards.map(item => (<li key={item.id} className="moodboard">{MoodboardPreviewComponent(item.name, item.hex, item.contrast, item.palette1, item.palette2, item.palette3, item.images)}</li>))} </div>
@@ -110,4 +111,4 @@ return(
 )
 }
 
-export default Home;
+export default Moodboard;

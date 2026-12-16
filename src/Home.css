@@ -161,7 +161,10 @@ div{
 .palette-color{
   width:75px;
   height:75px;
-
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  font-size:15px;
 }
 
 .grid-container{
@@ -176,13 +179,6 @@ div{
 
 }
 
-.color-preview{
-  width:75px;
-  height:75px;
-  display:flex;
-  justify-content: center;
-  align-items: center;
-}
 .palette{
   display:flex;
 }

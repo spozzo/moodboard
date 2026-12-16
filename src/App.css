@@ -1,20 +1,22 @@
-
 main{
-  font-family: Arial, Helvetica, sans-serif;
-  align-items: center;
+  padding-top:30px;
+  padding-left: 10px;
+  padding-right: 10px;
   font-family: "pangolin", sans-serif;
   font-weight: 400;
   font-style: normal;
+  color:#454582;
   
 }
 
 header{
   border: 10px solid #6b6baf;
-  background-color: rgb(249, 244, 244);
+  background-color: rgb(255, 255, 255);
   box-sizing: border-box;
   max-width: 100%;
   padding-left: 30px;
   padding-right: 30px;
+  padding-top:30px;
   
 }
 
@@ -34,30 +36,9 @@ p{
   font-size:20px;
   background-color: #454582;
   padding:10px;
+  width:fit-content;
 }
 
-.header-container{
-  display:flex;
-  flex-direction: row;
-  justify-content: space-between;
-  font-style: normal;
-  font-size: 20px;
-  align-items: center;
-  font-family: "brush-up", sans-serif;
-  font-weight: 500;
-  font-style: normal;
-  border-bottom: 3px solid #6b6baf;
-}
-
-.tabs{
-  display: flex;
-  gap:10px;
-}
-
-.title{
-  font-size: 50px;
-  color: #454582;
-}
 button{
   font-size: 30px;
   font-family: "brush-up", sans-serif;
@@ -68,65 +49,11 @@ button{
   max-width: fit-content;
 }
 
-
-.body{
-  padding-top:10px;
-  padding-left: 10px;
-  padding-right: 30px;
-  font-family: "pangolin", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  margin-bottom: 50px;
+a{
+  color:white;
+  text-decoration:none;
 }
 
-.tagline{
-  font-size: 20px;
-  color: #454582;
-}
-
-.color-input-container{
-  display:flex;
-  flex-direction: column;
-  row-gap: 20px;
-  font-size: 20px;
-  color:#454582;
-  background-color: white;
-  padding:30px;
-  max-width: 200px;
-  border: 10px solid #6b6baf;
-  height:fit-content;
-}
-
-.moodboard-container{
-  display:flex;
-  flex-direction: column;
-  row-gap: 20px;
-  font-size: 20px;
-  color:#454582;
-  background-color: white;
-  padding:30px;
-  width: 60%;
-  aspect-ratio: 5/3;
-  border: 10px solid #6b6baf;
-  margin-right:10px;
-}
-
-.login-container{
-  display:flex;
-  flex-direction: column;
-  row-gap: 20px;
-  font-size: 20px;
-  color:#454582;
-  background-color: white;
-  padding:30px;
-  max-width: 200px;
-  border: 10px solid #6b6baf;
-  height:fit-content;
-  margin-top:10px;
-}
 
 input{
   max-width:100px;
@@ -136,23 +63,19 @@ input{
   font-weight: 400;
   font-style: normal;
   color:#454582;
+  
 }
 
-
+label {
+  color:white;
+  font-size:20px;
+  background-color: #454582;
+  padding-left:5px;
+  padding-right:5px;
+  padding-top:5px;
+  padding-bottom:5px;
+  margin-right:10px;
+}
 @media screen and (max-width: 900px) {
-.note{
-  min-width: 48%;
-}
-.noteTitle{
-  font-size: 18px;
-}
-.noteParagraph{
-  font-size: 12px;
-}
-.notes{
-  padding-left: 1%;
-  padding-top:3%;
-  row-gap: 1%;
-}
 
 }

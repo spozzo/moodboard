@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
-import './App.css'
-import { db} from "../firebase";
-import { doc, updateDoc, collection, addDoc, query, getDocs } from "firebase/firestore";
-import { orderBy, serverTimestamp } from 'firebase/firestore';
+
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import NavBar from "./components/NavBar";
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Moodboards from "./pages/Moodboards";
+import NotFound from "./pages/NotFound";
 
 
 
@@ -10,37 +14,19 @@ function App() {
     
     function PreviewComponent(){
         return (
-        <main className="App">
-            <header>
-                <div className="header-container">
-                    <h1 className="title">MOODBOARD-IFY</h1>
-                    <div className="tabs">
-                        <button className="login">login</button>
-                        <button>saved moodboards</button>
-                    </div>
-                </div>
-                <h2 className="tagline">Input a color and receive a moodboard!</h2>
-            </header>
-            <div className="body">
-                <div>
-                <div className="color-input-container">
-                    <label>Color (HEX code): <br/>#<input/></label>
-                    <button>Enter</button>
-                </div>
-                <div className="login-container">
-                    <button className="login">login to save moodboard</button>
-                    
-                    
-                </div>
-                <p>Thank you for using moodboardify!</p>
-                </div>
-                <div className="moodboard-container">
+            <Router>
+                <NavBar />
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/moodboards" element={<Moodboards />} />
+                    <Route path="/signup" element={<Signup />} />
+                    {/* Catch-all 404 route: matches any URL the routes above don't */}
+                    <Route path="*" element={<NotFound />} />
+                </Routes>
+            </Router>
 
-                </div>
-                
-            </div>
-            
-        </main>
+
         )
     }
 

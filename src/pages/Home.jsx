@@ -67,7 +67,7 @@ function Home() {
 
 
             const qColorName = colorData["name"]["value"].replace(/\s/g, '+');
-            const imageResponse = await fetch(pictureAPI + qColorName);
+            const imageResponse = await fetch(pictureAPI + qColorName + "&safesearch=true");
             const imageData = await imageResponse.json();
             const imageDataFiltered = imageData["hits"].slice(0, 10)
             const imageURLs = [imageDataFiltered[0]["webformatURL"], imageDataFiltered[1]["webformatURL"], imageDataFiltered[2]["webformatURL"], imageDataFiltered[3]["webformatURL"], imageDataFiltered[4]["webformatURL"], imageDataFiltered[5]["webformatURL"], imageDataFiltered[6]["webformatURL"], imageDataFiltered[7]["webformatURL"], imageDataFiltered[8]["webformatURL"], imageDataFiltered[9]["webformatURL"]]
@@ -152,6 +152,7 @@ function Home() {
         </div>
         )
     }
+
         if (user === null) {
         return(
              <main className="App">
@@ -166,17 +167,18 @@ function Home() {
                 <div className="login-container">
                     <button className="login"> <Link to="/login">login to save moodboard</Link></button>  
                 </div>
-                <p>Thank you for using moodboardify!</p>
+                
+                {errorMessage}
                 </div>
                 <div className="moodboard-container">
                     <MoodboardPreviewComponent />
-                </div>
                 
-            </div>
-            
+                </div>   
+                </div>
         </main>
-        )
-    }
+        )}
+        
+    
         return(
              <main className="App">
             <div className="body">
@@ -190,7 +192,7 @@ function Home() {
                 <div className="login-container">
                     <button className="login" onClick={saveMoodboard}> save moodboard </button>  
                 </div>
-                <p>Thank you for using moodboardify!</p>
+                
                 {errorMessage}
                 </div>
                 <div className="moodboard-container">
@@ -203,6 +205,7 @@ function Home() {
         </main>
         )
     }
+
 
 
 export default Home;

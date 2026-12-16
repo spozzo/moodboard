@@ -7,7 +7,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Moodboards from "./pages/Moodboards";
 import NotFound from "./pages/NotFound";
-
+import './App.css'
 
 
 function App() {

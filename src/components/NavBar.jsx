@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { auth } from "../firebase";
 import { onAuthStateChanged, signOut } from "firebase/auth";
+import '../Navbar.css'
 
      
 function NavBar() {
@@ -54,13 +55,14 @@ function NavBar() {
                 <div className="header-container">
                     <Link to="/" className="title">MOODBOARD-IFY</Link>
                     <div className="tabs">
-                        <div>Hello, {user.email}!</div>
+          
                         <button className="logout" onClick={logout}>logout</button>
                         <button><Link to="/moodboards">saved moodboards</Link></button>
                          
                     </div>
                 </div>
-                <h2 className="tagline">Input a color and receive a moodboard!</h2>
+                <br/>
+                <h2 className="tagline">Hello, {user.email}! - Input a color and receive a moodboard!</h2>
             </header>
     </nav>
   );

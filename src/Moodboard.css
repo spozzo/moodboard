@@ -1,82 +1,5 @@
 
-main{
-  padding-top:30px;
-  padding-left: 10px;
-  padding-right: 10px;
-  font-family: "pangolin", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  color:#454582;
-  
-}
 
-header{
-  border: 10px solid #6b6baf;
-  background-color: rgb(255, 255, 255);
-  box-sizing: border-box;
-  max-width: 100%;
-  padding-left: 30px;
-  padding-right: 30px;
-  padding-top:30px;
-  
-}
-
-body{
-  background-color: #8b9acf;
-  margin: 0;
-  font-family: "pangolin", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-p{
-  font-family: "pangolin", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  color:white;
-  font-size:20px;
-  background-color: #454582;
-  padding:10px;
-  width:fit-content;
-}
-
-button{
-  font-size: 30px;
-  font-family: "brush-up", sans-serif;
-  font-weight: 500;
-  font-style: normal;
-  background-color: #454582;
-  color: white;
-  max-width: fit-content;
-}
-
-a{
-  color:white;
-  text-decoration:none;
-}
-
-
-input{
-  max-width:100px;
-  margin-top:10px;
-  font-size:20px;
-  font-family: "pangolin", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  color:#454582;
-  
-}
-
-label {
-  color:white;
-  font-size:20px;
-  background-color: #454582;
-  padding-left:5px;
-  padding-right:5px;
-  padding-top:5px;
-  padding-bottom:5px;
-  margin-right:10px;
-}
 
 li{
   list-style-type: none;
@@ -84,8 +7,8 @@ li{
 
 
 .palette-color{
-  width:75;
-  height:75;
+  min-width:75px;
+  min-height:75px;
   display:flex;
   justify-content: center;
   align-items: center;
@@ -101,7 +24,7 @@ li{
   width:100%;
   aspect-ratio: 1/1;
   height:fit-content;
-
+  object-fit: cover;
 }
 
 .palette{
@@ -122,5 +45,16 @@ li{
 }
 
 @media screen and (max-width: 900px) {
+  .palette-color{
+  min-width:45px;
+  min-height:45px;
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  font-size:10px;
 
 }
+}
+
+
+

@@ -8,7 +8,7 @@ import '../Moodboard.css'
 
 function Moodboard() {
   const [user, setUser] = useState(null);
-  const [moodboards, setMoodboards] = useState([])
+  const [moodboards, setMoodboards] = useState([]);
 
   // Checks if a user is signed in
   useEffect(() => {

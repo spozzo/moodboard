@@ -13,13 +13,13 @@ function Home() {
     const paletteAPI = "https://www.thecolorapi.com/scheme?hex=";
     const pictureAPI = "https://pixabay.com/api/?key=58424942-f9caf25b695b2abd4a48a59d6&q="
     const [colorName, setColorName] = useState("");
-    const [images, setImages] = useState([])
-    const [palette1, setPalette1] = useState([])
-    const [palette2, setPalette2] = useState([])
-    const [palette3, setPalette3] = useState([])
+    const [images, setImages] = useState([]);
+    const [palette1, setPalette1] = useState([]);
+    const [palette2, setPalette2] = useState([]);
+    const [palette3, setPalette3] = useState([]);
     const[colorText, setColorText] = useState("");
-    const[colorQuery, setColorQuery] = useState(null)
-    const [errorMessage, setErrorMessage] = useState("")
+    const[colorQuery, setColorQuery] = useState(null);
+    const [errorMessage, setErrorMessage] = useState("");
     const [user, setUser] = useState(null);
     
     // Checks if a user is signed in or not
@@ -42,42 +42,42 @@ function Home() {
             const colorResponse = await fetch(colorAPI + query);
             const colorData = await colorResponse.json();
             // Sets color name and contrast color (for text)
-            setColorName(colorData["name"]["value"])
-            setColorText(colorData["contrast"]["value"])
+            setColorName(colorData["name"]["value"]);
+            setColorText(colorData["contrast"]["value"]);
 
             // Makes requests to the Color API for 3 color schemes (analogick, quad, complement)
             const paletteResponse1 = await fetch(paletteAPI + query + "&mode=analogic&count=5");
             const paletteData1 = await paletteResponse1.json();
-            const paletteArray1 = [paletteData1["colors"][0]["hex"]["value"], paletteData1["colors"][1]["hex"]["value"], paletteData1["colors"][2]["hex"]["value"], paletteData1["colors"][3]["hex"]["value"], paletteData1["colors"][4]["hex"]["value"]]
+            const paletteArray1 = [paletteData1["colors"][0]["hex"]["value"], paletteData1["colors"][1]["hex"]["value"], paletteData1["colors"][2]["hex"]["value"], paletteData1["colors"][3]["hex"]["value"], paletteData1["colors"][4]["hex"]["value"]];
             
             const paletteResponse2 = await fetch(paletteAPI + query + "&mode=quad&count=5");
             const paletteData2 = await paletteResponse2.json();
-             const paletteArray2 = [paletteData2["colors"][0]["hex"]["value"], paletteData2["colors"][1]["hex"]["value"], paletteData2["colors"][2]["hex"]["value"], paletteData2["colors"][3]["hex"]["value"], paletteData2["colors"][4]["hex"]["value"]]
+             const paletteArray2 = [paletteData2["colors"][0]["hex"]["value"], paletteData2["colors"][1]["hex"]["value"], paletteData2["colors"][2]["hex"]["value"], paletteData2["colors"][3]["hex"]["value"], paletteData2["colors"][4]["hex"]["value"]];
             
             const paletteResponse3 = await fetch(paletteAPI + query + "&mode=complement&count=5");
             const paletteData3 = await paletteResponse3.json();
-            const paletteArray3 = [paletteData3["colors"][0]["hex"]["value"], paletteData3["colors"][1]["hex"]["value"], paletteData3["colors"][2]["hex"]["value"], paletteData3["colors"][3]["hex"]["value"], paletteData3["colors"][4]["hex"]["value"]]
+            const paletteArray3 = [paletteData3["colors"][0]["hex"]["value"], paletteData3["colors"][1]["hex"]["value"], paletteData3["colors"][2]["hex"]["value"], paletteData3["colors"][3]["hex"]["value"], paletteData3["colors"][4]["hex"]["value"]];
             
             // Sets 3 color palette arrays (5 color hex codes each)
-            setPalette1(paletteArray1)
-            setPalette2(paletteArray2)
-            setPalette3(paletteArray3)
+            setPalette1(paletteArray1);
+            setPalette2(paletteArray2);
+            setPalette3(paletteArray3);
 
              // Makes a request to the Pixabay for images using color name as the search words
             const qColorName = colorData["name"]["value"].replace(/\s/g, '+');
             const imageResponse = await fetch(pictureAPI + qColorName + "&safesearch=true");
             const imageData = await imageResponse.json();
-            const imageDataFiltered = imageData["hits"].slice(0, 10)
-            const imageURLs = [imageDataFiltered[0]["webformatURL"], imageDataFiltered[1]["webformatURL"], imageDataFiltered[2]["webformatURL"], imageDataFiltered[3]["webformatURL"], imageDataFiltered[4]["webformatURL"], imageDataFiltered[5]["webformatURL"], imageDataFiltered[6]["webformatURL"], imageDataFiltered[7]["webformatURL"], imageDataFiltered[8]["webformatURL"], imageDataFiltered[9]["webformatURL"]]
+            const imageDataFiltered = imageData["hits"].slice(0, 10);
+            const imageURLs = [imageDataFiltered[0]["webformatURL"], imageDataFiltered[1]["webformatURL"], imageDataFiltered[2]["webformatURL"], imageDataFiltered[3]["webformatURL"], imageDataFiltered[4]["webformatURL"], imageDataFiltered[5]["webformatURL"], imageDataFiltered[6]["webformatURL"], imageDataFiltered[7]["webformatURL"], imageDataFiltered[8]["webformatURL"], imageDataFiltered[9]["webformatURL"]];
             
             // Sets image urls for moodboard
-            setImages(imageURLs)
-            setColorQuery('#' +query)
-            setErrorMessage("")
+            setImages(imageURLs);
+            setColorQuery('#' +query);
+            setErrorMessage("");
 
             // Catches any errors and prompts user to try again (ex. occassionally pixabay will not provide compatible images for a search)
         } catch (e) {
-                setErrorMessage("Error, please try another hex code.")
+                setErrorMessage("Error, please try another hex code.");
             }
         }
 

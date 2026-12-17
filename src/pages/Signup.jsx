@@ -17,7 +17,7 @@ function Signup() {
     e.preventDefault();
     createUserWithEmailAndPassword(auth, email, password)
       .then((userCredential) => {
-        navigate("/login");
+        navigate("/");
       })
       .catch((error) => {
         console.error(error.code, error.message);
